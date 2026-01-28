@@ -1,0 +1,55 @@
+# ======================
+# Python
+# ======================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environment
+venv/
+.env
+.env.*
+
+# ======================
+# Pytest
+# ======================
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+pytest-report.html
+
+# ======================
+# Playwright
+# ======================
+playwright-report/
+test-results/
+.trace.zip
+
+# ======================
+# Databases
+# ======================
+*.sqlite3
+*.db
+
+# ======================
+# IDE / OS
+# ======================
+.vscode/
+.idea/
+*.iml
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# ======================
+# Build / misc
+# ======================
+dist/
+build/

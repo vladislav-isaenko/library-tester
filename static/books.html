@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library</title>
+</head>
+<body>
+
+<h1>Add book</h1>
+
+<input name="title" placeholder="Title">
+<input name="author" placeholder="Author">
+<button id="add-book">Add book</button>
+
+<h2>Books</h2>
+<ul id="books"></ul>
+
+<script>
+    async function loadBooks() {
+        const response = await fetch('/books');
+        const books = await response.json();
+
+        const list = document.getElementById('books');
+        list.innerHTML = '';
+
+        books.forEach(book => {
+            const li = document.createElement('li');
+            li.textContent = `${book.title} — ${book.author}`;
+            list.appendChild(li);
+        });
+    }
+
+    document.getElementById('add-book').onclick = async () => {
+        const title = document.querySelector('[name=title]').value;
+        const author = document.querySelector('[name=author]').value;
+
+        await fetch(`/books?title=${title}&author=${author}`, {
+            method: 'POST'
+        });
+
+        await loadBooks();
+    };
+
+    loadBooks();
+</script>
+
+</body>
+</html>
